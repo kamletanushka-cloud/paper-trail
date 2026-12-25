@@ -1,43 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📁 PaperTrail — Ask Your Documents. Follow the Trail.
 
 ## 🌐 Live Demo
 
 [Open PaperTrail](https://paper-trail-three-plum.vercel.app)
 
-## Getting Started
+PaperTrail is a private-by-design AI document brain. Upload PDFs, notes, briefs and research, ask questions in normal language, and receive answers grounded in your documents with visible source citations.
 
-First, run the development server:
+Instead of a plain chatbot interface, PaperTrail presents documents as an editorial archive of colourful folders, polaroid source cards, paper clips, barcode stickers and stacked folder tabs.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Upload PDF, TXT, Markdown, CSV and JSON documents
+- Extract PDF text directly in the browser
+- Split documents into overlapping searchable chunks
+- Create semantic embeddings with Google Gemini
+- Search documents by meaning using cosine similarity
+- Ask questions across the full archive
+- Receive markdown answers grounded in retrieved sources
+- View source polaroids with document name, chunk number and similarity score
+- Load a sample archive for an instant demo
+- Save document index and question history locally in the browser
+- Copy or export answers with their sources
+- Delete individual documents or the complete archive
+- Five editorial pages: Home, Library, Ask, How It Works and Privacy
+- Responsive pastel folder interface inspired by fashion-editorial design
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🧠 How It Works
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+PaperTrail uses Retrieval-Augmented Generation, also called RAG:
 
-## Learn More
+1. The browser reads the uploaded document.
+2. The text is split into overlapping chunks.
+3. Gemini converts each chunk into an embedding.
+4. The document index is saved locally in the browser.
+5. A user question is converted into an embedding.
+6. Cosine similarity finds the most relevant chunks.
+7. Gemini answers using only those retrieved chunks.
+8. PaperTrail displays the answer with source citations.
 
-To learn more about Next.js, take a look at the following resources:
+## 🛠️ Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js
+- TypeScript
+- Tailwind CSS
+- Google Gemini embeddings
+- Google Gemini language model
+- PDF.js
+- React Markdown
+- Browser localStorage
+- Vercel
 
 ## 📸 Screenshots
 
@@ -58,3 +69,41 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ![PaperTrail screenshot 8](screenshots/p8.png)
 
 ![PaperTrail screenshot 9](screenshots/p9.png)
+
+## ▶️ Run Locally
+
+Install dependencies:
+
+    npm install
+
+Create a file named .env.local in the project root and add your Gemini API key:
+
+    GEMINI_API_KEY=your_gemini_api_key_here
+
+Start the development server:
+
+    npm run dev
+
+Open the local address shown in the terminal.
+
+## 🔐 Privacy Note
+
+PaperTrail does not store original files in its own database. Document metadata, text chunks, embeddings and question history are saved locally in the browser.
+
+Text chunks are sent to Google Gemini to create embeddings. Retrieved chunks and the user question are sent to Gemini to generate answers. PaperTrail is therefore private-by-design, but not completely offline.
+
+Do not upload passwords, OTPs, payment-card details or highly sensitive documents.
+
+## 🚀 Future Improvements
+
+- Retrieval evaluation with Hit@5 and MRR
+- Reranking retrieved chunks before answering
+- DOCX support
+- Document collections
+- User accounts and optional cloud sync
+- Shareable cited-answer pages
+- Larger document support with a vector database
+
+## 👩‍💻 Built By
+
+Built by Tanushka Kamle, an aspiring AI engineer and creative technologist from Indore, India.
