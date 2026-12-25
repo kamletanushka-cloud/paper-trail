@@ -34,3 +34,23 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## 📸 Screenshots
+
+![PaperTrail screenshot 1](screenshots/p1.png)
+
+![PaperTrail screenshot 2](screenshots/p2.png)
+
+![PaperTrail screenshot 3](screenshots/p3.png)
+
+![PaperTrail screenshot 4](screenshots/p4.png)
+
+![PaperTrail screenshot 5](screenshots/p5.png)
+
+![PaperTrail screenshot 6](screenshots/p6.png)
+
+![PaperTrail screenshot 7](screenshots/p7.png)
+
+![PaperTrail screenshot 8](screenshots/p8.png)
+
+![PaperTrail screenshot 9](screenshots/p9.png)

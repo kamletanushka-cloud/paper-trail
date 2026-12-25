@@ -1,26 +1,520 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pinyon+Script&display=swap");
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cream: #f7f1e7;
+  --paper: #fffaf1;
+  --ink: #24211d;
+  --muted: #6f675d;
+  --pink: #f3c6d3;
+  --pink-soft: #f8dce5;
+  --blue: #bfd7e8;
+  --blue-soft: #dbe9f3;
+  --grey: #77736d;
+  --sage: #b9cabd;
+  --butter: #f4d98c;
+  --peach: #f6c39a;
+  --lilac: #d8c7ec;
+  --red: #a63d40;
+  --line: rgba(36, 33, 29, 0.22);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(243, 198, 211, 0.45), transparent 28rem),
+    radial-gradient(circle at 88% 18%, rgba(191, 215, 232, 0.5), transparent 30rem),
+    var(--cream);
+  color: var(--ink);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.top-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem clamp(1rem, 4vw, 3rem);
+  background: var(--pink);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.68rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem clamp(1rem, 4vw, 3rem);
+  background: rgba(247, 241, 231, 0.92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.main-nav {
+  display: none;
+  gap: clamp(1rem, 3vw, 2.2rem);
+  font-size: 0.88rem;
+}
+
+.main-nav a {
+  border-bottom: 1px solid transparent;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.main-nav a:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.header-button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.58rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.header-button:hover,
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 rgba(36, 33, 29, 0.12);
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.btn-pink {
+  background: var(--pink);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+
+.page-shell {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: clamp(1.8rem, 5vw, 4rem) 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.serif-title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.15rem, 4.8vw, 4rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.serif-title em {
+  font-weight: 500;
+}
+
+.lead {
+  max-width: 640px;
+  color: var(--muted);
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+  line-height: 1.65;
+}
+
+.chrome-script {
+  margin: 0;
+  font-family: "Pinyon Script", cursive;
+  font-size: clamp(3.8rem, 10vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #d9dee6 18%,
+    #6f7785 38%,
+    #f7f9fc 52%,
+    #596273 68%,
+    #d8dee9 84%,
+    #ffffff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(36, 33, 29, 0.2));
+}
+
+.handwritten {
+  font-family: "Caveat", cursive;
+}
+
+.paper-card {
+  position: relative;
+  border: 1px solid var(--line);
+  background: rgba(255, 250, 241, 0.94);
+  box-shadow: 0 18px 45px rgba(74, 58, 42, 0.1);
+}
+
+.folder-card {
+  position: relative;
+  min-height: 225px;
+  border-radius: 8px 22px 22px 22px;
+  padding: 2rem 1.3rem 1.3rem;
+  overflow: hidden;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.folder-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 46%;
+  height: 30px;
+  border-radius: 8px 18px 0 0;
+  background: inherit;
+  filter: brightness(0.97);
+}
+
+.folder-card:hover {
+  transform: translateY(-6px) rotate(-0.4deg);
+  box-shadow: 0 22px 42px rgba(74, 58, 42, 0.15);
+}
+
+.folder-paper {
+  position: absolute;
+  right: 1rem;
+  top: 2.3rem;
+  width: 40%;
+  min-height: 105px;
+  padding: 0.75rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  transform: rotate(5deg);
+  font-family: "Caveat", cursive;
+  font-size: 1.08rem;
+  line-height: 1.05;
+}
+
+.folder-label {
+  position: relative;
+  z-index: 2;
+  max-width: 62%;
+}
+
+.folder-label h3 {
+  margin: 0 0 0.55rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.35rem;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.folder-label p {
+  margin: 0;
+  color: rgba(36, 33, 29, 0.72);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.stacked-folder {
+  position: relative;
+  border-radius: 10px 28px 28px 28px;
+  padding: clamp(1.4rem, 3.5vw, 2.5rem);
+  margin-top: -1.1rem;
+  box-shadow: 0 -8px 30px rgba(74, 58, 42, 0.08);
+}
+
+.stacked-folder::before {
+  content: attr(data-tab);
+  position: absolute;
+  top: -1.85rem;
+  left: 0;
+  min-width: 200px;
+  padding: 0.58rem 1.1rem 0.9rem;
+  border-radius: 12px 22px 0 0;
+  background: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.polaroid {
+  position: relative;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  padding: 0.85rem 0.85rem 1.2rem;
+  box-shadow: 0 16px 35px rgba(74, 58, 42, 0.13);
+  transform: rotate(-1deg);
+  transition: transform 200ms ease;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.clip {
+  position: absolute;
+  top: -16px;
+  right: 24px;
+  width: 16px;
+  height: 42px;
+  border: 3px solid #8b9099;
+  border-radius: 999px;
+  transform: rotate(18deg);
+  background: transparent;
+}
+
+.barcode {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.barcode::after {
+  content: "";
+  display: block;
+  height: 24px;
+  margin-top: 0.3rem;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 2px,
+    transparent 2px 5px,
+    var(--ink) 5px 6px,
+    transparent 6px 10px,
+    var(--ink) 10px 13px,
+    transparent 13px 16px
+  );
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 250, 241, 0.96);
+  padding: 0.95rem 1.05rem;
+  color: var(--ink);
+  outline: none;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 4px rgba(243, 198, 211, 0.45);
+}
+
+.chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.48rem 0.8rem;
+  background: rgba(255, 250, 241, 0.9);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+  background: var(--pink-soft);
+}
+
+.markdown {
+  line-height: 1.72;
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  letter-spacing: -0.03em;
+}
+
+.markdown h1 {
+  font-size: 1.8rem;
+}
+
+.markdown h2 {
+  font-size: 1.5rem;
+}
+
+.markdown h3 {
+  font-size: 1.25rem;
+}
+
+.markdown ul,
+.markdown ol {
+  padding-left: 1.35rem;
+}
+
+.site-footer {
+  display: grid;
+  gap: 1.8rem;
+  padding: 2.6rem clamp(1rem, 4vw, 3rem);
+  background: var(--pink);
+  border-top: 1px solid var(--line);
+}
+
+.footer-script {
+  margin: 0;
+  font-family: "Pinyon Script", cursive;
+  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  line-height: 0.95;
+  color: var(--red);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.4rem;
+  font-weight: 600;
+}
+
+.footer-credit {
+  margin: 0;
+  color: rgba(36, 33, 29, 0.68);
+}
+
+/* Balanced editorial type scale across every PaperTrail page */
+.text-lg {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.text-2xl {
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.text-3xl {
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+
+.text-4xl {
+  font-size: 1.9rem;
+  line-height: 1.12;
+}
+
+.text-5xl {
+  font-size: 2.25rem;
+  line-height: 1.08;
+}
+
+.text-6xl {
+  font-size: 2.65rem;
+  line-height: 1.05;
+}
+
+.text-7xl {
+  font-size: 3rem;
+  line-height: 1.02;
+}
+
+@media (min-width: 760px) {
+  .main-nav {
+    display: flex;
+  }
+
+  .site-footer {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: end;
+  }
+
+  .footer-credit {
+    grid-column: 1 / -1;
+  }
+
+  .md\:text-6xl {
+    font-size: 2.85rem;
+    line-height: 1.05;
+  }
+
+  .md\:text-7xl {
+    font-size: 3.35rem;
+    line-height: 1.02;
+  }
+}
+
+@media (max-width: 640px) {
+  .serif-title {
+    font-size: 2.15rem;
+  }
+
+  .chrome-script {
+    font-size: 3.9rem;
+  }
+
+  .folder-label {
+    max-width: 68%;
+  }
+
+  .folder-paper {
+    width: 34%;
+    font-size: 0.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
 }
