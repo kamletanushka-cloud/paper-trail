@@ -93,7 +93,7 @@ export default function HomePage() {
         })}
       </section>
 
-      <section className="mt-16 grid overflow-hidden border border-[#24211d33] bg-[#77736d] text-white lg:grid-cols-[1.2fr_0.8fr]">
+      <section className="mt-16 grid overflow-hidden border border-[#24211d33] bg-[#24211d] text-[#fffaf1] lg:grid-cols-[1.2fr_0.8fr]">
         <div className="p-8 md:p-12">
           <p className="text-5xl font-bold uppercase leading-none tracking-tight md:text-7xl">
             answers with

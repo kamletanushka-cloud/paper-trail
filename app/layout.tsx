@@ -1,6 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#f7f1e7",
+};
 
 export const metadata: Metadata = {
   title: "PaperTrail — Ask Your Documents. Follow the Trail.",

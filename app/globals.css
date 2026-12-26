@@ -2,6 +2,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: only light;
   --cream: #f7f1e7;
   --paper: #fffaf1;
   --ink: #24211d;
