@@ -117,7 +117,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mt-14 flex flex-wrap items-end justify-between gap-6">
+      <section className="mt-14 flex flex-wrap items-end justify-between gap-6 rounded-3xl bg-[#fffaf1] p-6 text-[#24211d] md:p-10">
         <div>
           <p className="eyebrow">private by design</p>
           <h2 className="font-serif text-4xl tracking-tight md:text-6xl">
